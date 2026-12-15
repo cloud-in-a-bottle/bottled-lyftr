@@ -30,7 +30,7 @@ ARG LYFTR_REF=480bdb478a9dca621f5a8a3d0f0bdfc01278669f
 # ---------------------------------------------------------------------------
 # Stage 1: fetch upstream source at a pinned ref
 # ---------------------------------------------------------------------------
-FROM docker.io/alpine/git:v2.54.0@sha256:e8ceedc73bd80992ae8d58a7d24c58b8322146c354f1d2e81a97db4452068ec0 AS src
+FROM docker.io/alpine/git:v2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7 AS src
 ARG LYFTR_REF
 WORKDIR /src
 RUN git init -q . \
@@ -41,7 +41,7 @@ RUN git init -q . \
 # ---------------------------------------------------------------------------
 # Stage 2: build the Go backend (static binary)
 # ---------------------------------------------------------------------------
-FROM golang:1.26-alpine AS backend-builder
+FROM golang:1.27-alpine AS backend-builder
 WORKDIR /build
 COPY --from=src /src/backend/go.mod /src/backend/go.sum ./
 RUN go mod download
@@ -75,7 +75,7 @@ RUN EXPO_NO_TELEMETRY=1 CI=1 npm run export:web -w @lyftr/mobile
 # ---------------------------------------------------------------------------
 # Stage 4: runtime
 # ---------------------------------------------------------------------------
-FROM alpine:3.19
+FROM alpine:3.25
 RUN apk add --no-cache python3 ca-certificates wget
 
 WORKDIR /app
