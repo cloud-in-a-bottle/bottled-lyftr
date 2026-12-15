@@ -30,7 +30,7 @@ ARG LYFTR_REF=480bdb478a9dca621f5a8a3d0f0bdfc01278669f
 # ---------------------------------------------------------------------------
 # Stage 1: fetch upstream source at a pinned ref
 # ---------------------------------------------------------------------------
-FROM docker.io/alpine/git:v2.54.0@sha256:e8ceedc73bd80992ae8d58a7d24c58b8322146c354f1d2e81a97db4452068ec0 AS src
+FROM docker.io/alpine/git:v2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7 AS src
 ARG LYFTR_REF
 WORKDIR /src
 RUN git init -q . \
