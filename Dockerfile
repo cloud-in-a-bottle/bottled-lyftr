@@ -75,7 +75,7 @@ RUN EXPO_NO_TELEMETRY=1 CI=1 npm run export:web -w @lyftr/mobile
 # ---------------------------------------------------------------------------
 # Stage 4: runtime
 # ---------------------------------------------------------------------------
-FROM alpine:3.19
+FROM alpine:3.25
 RUN apk add --no-cache python3 ca-certificates wget
 
 WORKDIR /app
