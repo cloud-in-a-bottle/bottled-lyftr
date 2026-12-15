@@ -24,8 +24,8 @@
 # track a commit on its main branch that is at least a week old, fetched by sha
 # so nothing upstream can change what we build. The comment names the nearest
 # tag and the commit date; bump both together.
-# v0.1.0-beta.8-16-g480bdb4 (main, 2026-11-05: "Light theme text meets WCAG AA contrast (#265)")
-ARG LYFTR_REF=480bdb478a9dca621f5a8a3d0f0bdfc01278669f
+# v0.1.0-beta.11-1-g412cbc4 (main, 2026-12-03: "Year in review: a shareable recap of your training year (#292)")
+ARG LYFTR_REF=412cbc4e9ed5361a9b2c4d95e407e126b4c533fd
 
 # ---------------------------------------------------------------------------
 # Stage 1: fetch upstream source at a pinned ref
