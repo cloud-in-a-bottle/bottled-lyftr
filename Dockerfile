@@ -41,7 +41,7 @@ RUN git init -q . \
 # ---------------------------------------------------------------------------
 # Stage 2: build the Go backend (static binary)
 # ---------------------------------------------------------------------------
-FROM golang:1.26-alpine AS backend-builder
+FROM golang:1.27-alpine AS backend-builder
 WORKDIR /build
 COPY --from=src /src/backend/go.mod /src/backend/go.sum ./
 RUN go mod download
